@@ -17,18 +17,17 @@ object floki{
 }
 object mario{
     var valorRecolectado = 0
-    var elementosEncontrados = []
+    var ultimoElementoEncontrado = aurora
     method encontrar(elemento){
         valorRecolectado = valorRecolectado + elemento.valor()
         elemento.recibirTrabajo(){
         }
-        elementosEncontrados = elementosEncontrados.add(elemento)
+        ultimoElementoEncontrado = elemento
     }
-    method ultimoElementoEncontrado(){
-        return  elementosEncontrados.last() 
-    }
-    method esFeliz() = valorRecolectado >= 50 || self.ultimoElementoEncontrado().altura() >= 10
+
+    method esFeliz() = valorRecolectado >= 50 || ultimoElementoEncontrado.altura() >= 10
 }
+
 object ballesta{
     var flechas = 10
     const potencia = 4
